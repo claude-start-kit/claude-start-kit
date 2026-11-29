@@ -48,7 +48,7 @@
 
 | 위치 | 적용 범위 | 이럴 때 |
 |---|---|---|
-| `.claude\settings.local.json` (프로젝트 폴더 안) | 이 프로젝트, **나만** (git 제외) | **처음 해 볼 때 추천** |
+| `.claude\settings.local.json` (프로젝트 폴더 안) | 이 프로젝트, **나만** (직접 만들었다면 `.gitignore`에 추가) | **처음 해 볼 때 추천** |
 | `.claude\settings.json` (프로젝트 폴더 안) | 이 프로젝트, 팀 공유 (git 커밋) | 팀 규칙으로 쓸 때 |
 | `%USERPROFILE%\.claude\settings.json` | 내 모든 프로젝트 | 어디서나 `.env`를 막고 싶을 때 |
 

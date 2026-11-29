@@ -9,7 +9,7 @@
 |---|---|---|
 | 사용자 | `%USERPROFILE%\.claude\settings.json` | 나의 모든 프로젝트 |
 | 공유 프로젝트 | `.claude\settings.json` | 팀 공통 (git 커밋) |
-| 프로젝트 로컬 | `.claude\settings.local.json` | 나만 (git 제외) |
+| 프로젝트 로컬 | `.claude\settings.local.json` | 나만 (직접 만들었다면 `.gitignore`에 추가) |
 
 **우선순위:** 관리형 > 명령줄 `--settings` > 프로젝트 로컬 > 공유 프로젝트 > 사용자.
 `permissions.allow` 같은 **배열은 덮어쓰지 않고 합쳐집니다.**

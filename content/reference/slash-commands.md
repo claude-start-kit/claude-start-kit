@@ -1,6 +1,6 @@
 # Commands — 세션 안에서 쓰는 / 명령
 
-> 공식 문서의 **전체 명령 124개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
+> 공식 문서의 **전체 명령 127개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
 
 ## 읽는 법
 - `<arg>`는 **필수** 인자, `[arg]`는 **선택** 인자입니다
@@ -192,19 +192,22 @@
 | `/design [brief]` | UI 시안·화면 흐름·랜딩 페이지·포스터를 한 캔버스의 아트보드로 초안 작성해 Claude Design 아티팩트로 게시합니다. | 스킬<br>v2.1.265+ |
 | `/design consent`, `/design revoke` | Claude Design 접근 권한을 허용하거나(`consent`) 철회합니다(`revoke`). Claude가 실행하라고 요청해도 반드시 직접 입력하세요. |  |
 | `/design-login` | `/design-sync`에 필요한 디자인 시스템 접근을 claude.ai 계정으로 인증합니다. |  |
-| `/design-sync [hint]` | 저장소의 React 디자인 시스템을 변환해 Claude Design에 올려, 이후 만드는 시안이 실제 컴포넌트를 쓰게 합니다. 디자인 시스템 이름을 줄 수 있습니다. | 스킬 |
+| `/design-sync [hint]` | 저장소의 React 디자인 시스템을 변환해 Claude Design에 올려, 이후 만드는 시안이 실제 컴포넌트를 쓰게 합니다. 디자인 시스템 이름을 줄 수 있습니다. | 스킬<br>v2.1.329+ |
 | `/slides [brief]` | 요청 내용으로 채운 새 프레젠테이션을 Claude Slides 아티팩트로 만듭니다. 아티팩트를 쓸 수 있는 세션이 필요합니다. | 스킬<br>v2.1.265+ |
 
-## 기타 · 제거된 명령 (5)
+## 기타 · 제거된 명령 (8)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
+| `/claude-approvals [what to change or explain]` | (번역 없음 — 원문 참고) Edit, explain, or tune a Claude Approvals policy file or classifier. | 스킬<br>v2.1.331+ |
+| `/motion [brief]` | (번역 없음 — 원문 참고) Make a new animation from your brief as a Claude Motion artifact, for example `/motion an explainer of how our deploy pipeline works`. | 스킬<br>v2.1.323+ |
 | `/pr-comments [PR]` | v2.1.91에서 제거되었습니다. 대신 Claude에게 PR 댓글을 보여 달라고 직접 요청하세요. 이전 버전에서는 GitHub PR의 댓글을 가져와 보여 주었습니다. | 제거됨 |
 | `/radio` | 브라우저에서 Claude FM 로파이 라디오를 엽니다. 브라우저가 없으면 스트림 주소를 출력합니다. |  |
 | `/stickers` | Claude Code 스티커를 주문합니다. |  |
 | `/ultraplan <prompt>` | 제거되었습니다. 대신 플랜 모드를 쓰세요. 이전에는 계획 작업을 클라우드 세션으로 보내 브라우저에서 검토했습니다. | 제거됨 |
 | `/vim` | v2.1.92에서 제거되었습니다. Vim/일반 편집 모드 전환은 `/config` → Editor mode에서 합니다. | 제거됨 |
+| `/whiteboard [brief]` | (번역 없음 — 원문 참고) Make a new whiteboard from your brief as a Claude Whiteboards artifact, for example `/whiteboard a service map of the checkout flow`. | 스킬<br>v2.1.323+ |
 
 ---
 
-**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-11-25에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-11-29에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
