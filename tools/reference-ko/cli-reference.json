@@ -32,6 +32,7 @@
 
   "claude gateway": { "cat": "ext", "ko": "자체 호스팅 Claude apps 게이트웨이 서버 시작. Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry 앞단에 SSO·정책을 구성하려는 관리자용. `gateway.yaml`을 가리키는 `--config` 필요" },
   "claude mcp": { "cat": "ext", "ko": "MCP(Model Context Protocol) 서버 설정" },
+  "claude mcp add --web <name> <url>": {"cat":"ext","ko":"원격 MCP 서버를 내 claude.ai 계정의 커넥터로 추가. claude.ai로 이동해 추가를 마침. v2.1.330 이상이며, Team·Enterprise 플랜은 v2.1.332 이상. 가능한 플랜과 절차는 원문 참고"},
   "claude mcp login <name>": { "cat": "ext", "ko": "대화형 `/mcp` 패널을 열지 않고 설정된 MCP 서버의 OAuth 인증을 실행. HTTP, SSE, claude.ai 커넥터 서버에서 동작. SSH에서는 `--no-browser`로 브라우저 대신 인증 URL을 출력. HTTP·SSE 서버는 리디렉션된 URL을 프롬프트에 붙여 넣음. claude.ai 커넥터는 원문의 '셸에서 커넥터 다시 인증' 참고" },
   "claude mcp logout <name>": { "cat": "ext", "ko": "MCP 서버에 저장된 OAuth 인증 정보 삭제" },
   "claude plugin": { "cat": "ext", "ko": "Claude Code 플러그인 관리. 별칭 `claude plugins`. 하위 명령은 플러그인 레퍼런스 참고" },
