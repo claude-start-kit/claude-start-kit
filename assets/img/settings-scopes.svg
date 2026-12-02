@@ -12,7 +12,7 @@
     <text x="44" y="131" fill="#e6e9f2" font-weight="700">명령줄 --settings</text><text x="44" y="150" fill="#8b93a7" font-size="12">실행할 때만 한시적으로 적용</text>
 
     <rect x="24" y="168" width="620" height="50" rx="12" fill="#222838" stroke="#343c52"/>
-    <text x="44" y="189" fill="#e6e9f2" font-weight="700">프로젝트 로컬 (나만 · git 제외)</text><text x="44" y="208" fill="#8b93a7" font-size="12" font-family="Consolas,monospace">.\.claude\settings.local.json</text>
+    <text x="44" y="189" fill="#e6e9f2" font-weight="700">프로젝트 로컬 (나만 · git에 올리지 않음)</text><text x="44" y="208" fill="#8b93a7" font-size="12" font-family="Consolas,monospace">.\.claude\settings.local.json</text>
 
     <rect x="24" y="226" width="620" height="50" rx="12" fill="#2b1f1a" stroke="#ff8a5c"/>
     <text x="44" y="247" fill="#ffd9c8" font-weight="700">공유 프로젝트 (팀 공통 · git 커밋)</text><text x="44" y="266" fill="#c9a18d" font-size="12" font-family="Consolas,monospace">.\.claude\settings.json</text>
