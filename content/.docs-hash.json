@@ -1,14 +1,14 @@
 {
-  "https://code.claude.com/docs/en/authentication": "c382ce780b15c906a89f1cadfc6f0c22e6aa494dfb8cdbac445e45347fe6361c",
+  "https://code.claude.com/docs/en/authentication": "0e6c6f0732a4b13715d9a37a4239b6084ab5b32420c8a51a6c8f03a496899277",
   "https://code.claude.com/docs/ko/setup": "185b8f5d4e43d392d2acc6370fdccca8cdfecaa87b641a02384f72e40d10844f",
   "https://code.claude.com/docs/ko/quickstart": "3b3f7dacd29c4f36d63c8f000451cf73ff4e9a1be01f7957a155dcf5ca573b9c",
-  "https://code.claude.com/docs/ko/model-config": "825d1a3da0f71c66567fae1225db9bbac1ca0644e414c94f1668e5d387e4a230",
-  "https://code.claude.com/docs/ko/permission-modes": "4522373c1bc3c49e3244a5573a1ad44afd6b17b3b0ed4b4c7e0b02eff9e30e91",
-  "https://code.claude.com/docs/ko/settings": "13ccbaf3b351b50d9106b613376966de90b9ca9470697684ae5ab5da163fbf2d",
-  "https://code.claude.com/docs/en/commands": "df364dd1e436db4be8b237d341ec95bff40a9cbcf926b6749b7fed2f68164e6a",
-  "https://code.claude.com/docs/en/cli-reference": "19d6fd7245eccaa0438b5f065865813475f1f2809e64e2458eba8461c11caacb",
+  "https://code.claude.com/docs/ko/model-config": "9778989654bc6a206cb7ab397376961be0a99b867965a4ad810866f73232b23b",
+  "https://code.claude.com/docs/ko/permission-modes": "01405ffbfa2f9cdd244a5279fb85d0c387f52fa99acbf5fae095907c2fa9e086",
+  "https://code.claude.com/docs/ko/settings": "5166541ff3feca5faf9a0672ae5729cfc98b4e98bd6cbaa1b250894f62a391c2",
+  "https://code.claude.com/docs/en/commands": "dea7aa4d3aee3f8b1c4a5fd177e7dde58c23fab821aba994d45bdf59a8bd8961",
+  "https://code.claude.com/docs/en/cli-reference": "143d63a7a07ae45da22e093ffe2e368cbb2e28bdfee08fef34b9b4e716ead0e8",
   "https://code.claude.com/docs/ko/context-window": "9d87794e612097b14b9c7b7cbcd9d5774fdedf0c3c87e751f5d151345914dc13",
-  "https://code.claude.com/docs/ko/memory": "32f9ed379a9213f467c87918a5fb0905f0ae36903689227a225534478504f272",
-  "https://code.claude.com/docs/ko/mcp": "8da2900d1df280ebd33c7d2204c0979a931280d8b93889622f1cf1a326e5fcbe",
-  "https://code.claude.com/docs/ko/sub-agents": "4f70b383bd1f1516fcb76e707b141b182a767b6d0124f67e76e198ac86fe441a"
+  "https://code.claude.com/docs/ko/memory": "2db86bb2c31c6bfc46685b2937530f1fb6b0b480a983d72c81e9c3b238a4a9ef",
+  "https://code.claude.com/docs/ko/mcp": "5401e0c7fd6c48e01aa10ec020c30f305b122533dc6a661c2c2e0ad1af9936c8",
+  "https://code.claude.com/docs/ko/sub-agents": "52a7199453449077d5d6880d9f44c22f8589e646b31b495af004de6d1878de8f"
 }
