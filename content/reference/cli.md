@@ -108,7 +108,7 @@
 | :- | :- | :- |
 | `--advisor <model>` | 이 세션에서 서버 측 어드바이저 도구를 켬. 모델 별칭(`fable`, `opus`, `sonnet`) 또는 전체 모델 ID 지정. 세션 동안 `advisorModel` 설정보다 우선. `fable`은 Fable 접근 권한 필요 | 예: `claude --advisor opus` |
 | `--autocompact <auto\|tokens>` | 저장된 설정은 바꾸지 않고 이 세션의 자동 compact 기준을 지정. `/autocompact`와 같은 값을 받음. v2.1.221 이상 | 예: `claude --autocompact 500k` |
-| `--betas` | API 요청에 포함할 베타 헤더(API 키 사용자만) | 예: `claude --betas interleaved-thinking` |
+| `--betas` | API 요청에 포함할 베타 헤더(API 키 사용자만) | 예: `claude -p "query" --betas context-1m-2025-08-07` |
 | `--effort` | 이 세션의 노력도(effort) 설정: `low`, `medium`, `high`, `xhigh`, `max`, `ultracode`. 사용 가능한 수준은 모델에 따라 다름. `ultracode`는 ultracode를 켠 `xhigh` 요청이며 v2.1.203 이상 필요. 메인 대화 모델에서는 `modelSettings`, `effortLevel` 설정을 이 세션 동안 덮어쓰며 저장되지 않음 | 예: `claude --effort high` |
 | `--fallback-model` | 기본 모델이 과부하이거나 사용할 수 없을 때(예: 종료된 모델) 지정한 모델로 자동 전환. 쉼표로 구분한 목록을 순서대로 시도(폴백 체인은 원문 참고). 세션 간 유지하려면 `fallbackModel` 설정을 쓰며, 이 플래그가 그 설정을 덮어씀 | 예: `claude --fallback-model sonnet,haiku` |
 | `--model` | 이 세션의 모델 지정. 별칭(`sonnet`, `opus`, `haiku`, `fable`) 또는 모델 전체 이름. `model` 설정과 `ANTHROPIC_MODEL`보다 우선 | 예: `claude --model claude-sonnet-5` |
@@ -206,4 +206,4 @@
 
 ---
 
-**출처:** [공식 문서 cli-reference](https://code.claude.com/docs/en/cli-reference) · 이 표는 2026-12-03에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 항목이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 cli-reference](https://code.claude.com/docs/en/cli-reference) · 이 표는 2026-12-06에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 항목이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.

@@ -121,8 +121,8 @@
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
 | `/agents` | 서브에이전트를 만들거나 관리하라고 Claude에게 요청하거나 `.claude/agents/`를 직접 편집하라는 안내를 출력합니다. v2.1.197 이하에서는 대화형 관리 화면이 열립니다. |  |
-| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | 프로젝트 언어에 맞는 Claude API·Managed Agents 참고 자료를 불러옵니다. 코드가 `anthropic` 또는 `@anthropic-ai/sdk`를 import하면 자동으로 활성화됩니다. 하위 명령별 설명과 버전 조건은 원문을 보세요. | 스킬 |
-| `/mcp [reconnect (<server>\|all)\|enable\|disable [<server>\|all]]` | MCP 서버 연결과 OAuth 인증을 관리합니다. 인자 없이 대화형 목록을 열고, `reconnect`·`enable`·`disable`에 서버 이름 또는 `all`을 줘서 바로 상태를 바꿉니다. `-p` 모드에서는 상태 요약 텍스트를 출력합니다. |  |
+| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|harness-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | 프로젝트 언어에 맞는 Claude API·Managed Agents 참고 자료를 불러옵니다. 코드가 `anthropic` 또는 `@anthropic-ai/sdk`를 import하면 자동으로 활성화됩니다. 하위 명령별 설명과 버전 조건은 원문을 보세요. | 스킬 |
+| `/mcp [(reconnect\|enable\|disable) (<server>\|all)]` | MCP 서버 연결과 OAuth 인증을 관리합니다. 인자 없이 대화형 목록을 열고, `reconnect`·`enable`·`disable`에 서버 이름 또는 `all`을 줘서 바로 상태를 바꿉니다. `-p` 모드에서는 상태 요약 텍스트를 출력합니다. |  |
 | `/plugin [subcommand]` | 플러그인을 관리합니다. 인자 없이 실행하면 플러그인 메뉴가 열리고, `list`·`install`·`enable`·`disable` 같은 하위 명령은 바로 실행됩니다. |  |
 | `/plugin-authoring` | mod를 작성할 때 Claude가 참고하는 자료를 불러옵니다. 내장 플러그인에 들어 있는 스킬이며 `/plugin`에서 끌 수 있습니다. | v2.1.287+ |
 | `/reload-plugins [--force]` | 활성 플러그인을 재시작 없이 다시 불러와 보류 중인 변경을 적용합니다. 구성 요소별 개수를 알려 주고 로드 오류를 표시합니다. | v2.1.260+ |
@@ -211,4 +211,4 @@
 
 ---
 
-**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-03에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-06에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
