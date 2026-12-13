@@ -65,6 +65,7 @@ node tools/make-shots.mjs git-basic  # 하나만
 1. `tools/docs-sync.mjs` 가 각 레슨의 `docsUrl` 문서를 받아 이전 기준선(`content/.docs-hash.json`)과 비교
 2. 바뀐 문서와 연결된 레슨만 골라 Claude Code가 수정
 3. **Pull Request로 올립니다.** 사람이 검토하고 머지하면 자동 배포됩니다
+4. 바뀐 문서가 없거나 레퍼런스 표만 바뀌면 점검을 통과한 PR은 자동 머지됩니다. 화면의 "마지막 점검" 날짜도 이때 갱신됩니다
 
 자세한 설정은 [docs/SETUP.md](docs/SETUP.md) 참고.
 

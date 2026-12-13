@@ -2,7 +2,7 @@
 // (감시 대상은 curriculum.json 에서 "watch": true 로 표시한 레슨만입니다)
 //   node tools/docs-sync.mjs --init              현재 문서 상태를 기준선으로 저장 (content/.docs-hash.json)
 //   node tools/docs-sync.mjs --check             변경된 레슨을 찾아 changed.json 으로 출력 (기준선은 건드리지 않음)
-//   node tools/docs-sync.mjs --accept            check 결과를 기준선에 반영 (PR 머지 전 워크플로에서 사용)
+//   node tools/docs-sync.mjs --accept            기준선에 반영하고 전체 점검일을 갱신 (PR 머지 전 워크플로에서 사용)
 // 변경 내용이 있으면 .docs-snapshots/<id>.md 에 최신 문서 본문을 저장해 AI가 참고하게 합니다.
 import fs from "node:fs";
 import path from "node:path";
@@ -58,6 +58,13 @@ if (mode === "--init" || mode === "--accept") {
   const merged = { ...base, ...result.hashes };
   fs.writeFileSync(hashFile, JSON.stringify(merged, null, 2) + "\n");
   console.log(`기준선 저장: 문서 ${Object.keys(result.hashes).length}개 → ${path.relative(root, hashFile)}`);
+}
+
+// 사이트에 표시하는 전체 점검일. 모든 문서를 가져온 경우에만 올림 (파일 형식을 지키려고 그 줄만 바꿈)
+if (mode === "--accept" && result.failed.length === 0) {
+  const curFile = path.join(root, "content", "curriculum.json");
+  const text = fs.readFileSync(curFile, "utf8");
+  fs.writeFileSync(curFile, text.replace(/^(  "lastDocsCheck": ")[^"]*(")/m, `$1${result.checkedAt}$2`));
 }
 
 fs.writeFileSync(path.join(root, "changed.json"), JSON.stringify(result, null, 2));
