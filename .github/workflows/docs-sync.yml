@@ -5,6 +5,7 @@ name: Docs sync (공식 문서 변경 반영)
 # - 레슨(사람이 쓴 글)이 바뀌어야 하면: PR만 열고 머지는 사람이 합니다.
 # - 스크립트가 만드는 레퍼런스 표(Commands, CLI)만 바뀌었고, 엄격 점검(번역 누락·파싱 실패·항목 급감 없음)과
 #   콘텐츠 점검을 모두 통과하면: PR을 자동 머지하고 배포합니다.
+# - 바뀐 문서가 없으면: 전체 점검일만 갱신하는 PR을 만들어 자동 머지하고 배포합니다.
 on:
   schedule:
     - cron: "0 0 * * 0"
@@ -89,37 +90,44 @@ jobs:
 
       # 4) 결과 점검 후 기준선을 갱신 (이 변경은 PR이 머지될 때 함께 반영됨)
       - name: Validate and accept baseline
-        if: steps.detect.outputs.changed == 'true'
+        id: validate
         run: |
           node tools/check-content.mjs
           node tools/docs-sync.mjs --accept
+          # curriculum.json 이 전체 점검일 말고 달라졌는지 확인 (자동 머지 조건)
+          node -e '
+            const { execSync } = require("child_process");
+            const strip = (t) => JSON.stringify({ ...JSON.parse(t), lastDocsCheck: null });
+            const before = execSync("git show HEAD:content/curriculum.json", { encoding: "utf8" });
+            const after = require("fs").readFileSync("content/curriculum.json", "utf8");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `date_only=${strip(before) === strip(after)}\n`);
+          '
 
       # 5) PR 생성 (서드파티 액션. 같은 브랜치를 재사용하므로 미머지 PR이 중복되지 않음)
       - name: Create pull request
         id: pr
-        if: steps.detect.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: docs-sync/update
-          title: "공식 문서 변경 반영"
-          commit-message: "docs: 공식 문서 변경에 맞춰 레슨 갱신"
+          title: "공식 문서 점검 반영"
+          commit-message: "docs: 공식 문서 점검 결과 반영"
           add-paths: |
             content/
           body: |
-            공식 문서가 바뀌어 아래 레슨을 자동으로 갱신했습니다. **머지 전에 직접 검토하세요.**
+            공식 문서를 점검한 결과입니다. 레슨이 바뀌었다면 **머지 전에 직접 검토하세요.**
 
             - 변경 감지 목록은 Actions 실행 로그의 `Detect doc changes` 단계에서 볼 수 있습니다.
             - `NEEDS_REVIEW.md`가 있다면 확인이 필요한 항목입니다.
             - 머지하면 기준선(`content/.docs-hash.json`)이 갱신되고 사이트가 자동 배포됩니다.
           labels: docs-sync
 
-      # 6) 자동 머지: 레슨 변경이 없고(스크립트가 만드는 표만 바뀜), 엄격 점검을 통과했고,
+      # 6) 자동 머지: 레슨 변경이 없고(점검일이나 스크립트가 만드는 표만 바뀜), 엄격 점검을 통과했고,
       #    PR이 허용된 파일만 건드렸을 때만. 하나라도 어긋나면 PR을 열어 둔 채 사람이 검토합니다.
       - name: Auto-merge script-generated pages only
         if: >-
-          steps.detect.outputs.changed == 'true' &&
-          steps.classify.outputs.review == 'false' &&
-          steps.gen.outcome == 'success' &&
+          steps.classify.outputs.review != 'true' &&
+          (steps.detect.outputs.changed != 'true' || steps.gen.outcome == 'success') &&
+          steps.validate.outputs.date_only == 'true' &&
           steps.pr.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,7 +135,7 @@ jobs:
         run: |
           files=$(gh pr diff "$PR" --name-only)
           echo "PR 변경 파일:"; echo "$files"
-          bad=$(echo "$files" | grep -vxE 'content/reference/(slash-commands|cli)\.md|content/\.docs-hash\.json' || true)
+          bad=$(echo "$files" | grep -vxE 'content/reference/(slash-commands|cli)\.md|content/\.docs-hash\.json|content/curriculum\.json' || true)
           if [ -n "$bad" ]; then
             echo "허용 목록 밖 파일이 있어 자동 머지하지 않습니다:"; echo "$bad"
             exit 0
