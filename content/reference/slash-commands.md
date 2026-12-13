@@ -1,6 +1,6 @@
 # Commands — 세션 안에서 쓰는 / 명령
 
-> 공식 문서의 **전체 명령 128개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
+> 공식 문서의 **전체 명령 129개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
 
 ## 읽는 법
 - `<arg>`는 **필수** 인자, `[arg]`는 **선택** 인자입니다
@@ -86,7 +86,7 @@
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 변경(또는 지정한 PR 번호·브랜치·경로)에서 정확성 버그를 검토합니다. `--fix`는 지적 사항을 적용하고, `--comment`는 GitHub PR이나 GitLab MR에 댓글로 남기고, `ultra`는 클라우드에서 심층 검토합니다. 노력도 단계(`low`~`max`, `ultra`)를 지정할 수 있습니다. | 스킬<br>옵션별 버전 조건 다름(원문 참고) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 변경(또는 지정한 PR 번호·브랜치·경로)에서 정확성 버그를 검토합니다. `--fix`는 지적 사항을 적용하고, `--comment`는 GitHub PR이나 GitLab MR에 댓글로 남기고, `ultra`는 클라우드에서 심층 검토합니다. 노력도 단계(`low`~`max`, `ultra`)를 지정할 수 있습니다. | 스킬 |
 | `/deep-research <question>` | 질문에 대해 웹 검색을 여러 갈래로 펼치고, 출처를 가져와 교차 검증해 출처가 달린 보고서로 종합합니다. | 워크플로 |
 | `/diff` | 작업 트리의 변경(Claude가 지금까지 한 수정 포함)을 검토합니다. |  |
 | `/goal [condition\|clear]` | 조건이 충족될 때까지 Claude가 여러 턴에 걸쳐 계속 작업하도록 목표를 설정합니다. 인자 없이 실행하면 현재(또는 최근 달성한) 목표를 보여 주고, `clear` 등으로 중도 해제합니다. |  |
@@ -121,8 +121,8 @@
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
 | `/agents` | 서브에이전트를 만들거나 관리하라고 Claude에게 요청하거나 `.claude/agents/`를 직접 편집하라는 안내를 출력합니다. v2.1.197 이하에서는 대화형 관리 화면이 열립니다. |  |
-| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | 프로젝트 언어에 맞는 Claude API·Managed Agents 참고 자료를 불러옵니다. 코드가 `anthropic` 또는 `@anthropic-ai/sdk`를 import하면 자동으로 활성화됩니다. 하위 명령별 설명과 버전 조건은 원문을 보세요. | 스킬 |
-| `/mcp [reconnect (<server>\|all)\|enable\|disable [<server>\|all]]` | MCP 서버 연결과 OAuth 인증을 관리합니다. 인자 없이 대화형 목록을 열고, `reconnect`·`enable`·`disable`에 서버 이름 또는 `all`을 줘서 바로 상태를 바꿉니다. `-p` 모드에서는 상태 요약 텍스트를 출력합니다. |  |
+| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|harness-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | 프로젝트 언어에 맞는 Claude API·Managed Agents 참고 자료를 불러옵니다. 코드가 `anthropic` 또는 `@anthropic-ai/sdk`를 import하면 자동으로 활성화됩니다. 하위 명령별 설명과 버전 조건은 원문을 보세요. | 스킬 |
+| `/mcp [(reconnect\|enable\|disable) (<server>\|all)]` | MCP 서버 연결과 OAuth 인증을 관리합니다. 인자 없이 대화형 목록을 열고, `reconnect`·`enable`·`disable`에 서버 이름 또는 `all`을 줘서 바로 상태를 바꿉니다. `-p` 모드에서는 상태 요약 텍스트를 출력합니다. |  |
 | `/plugin [subcommand]` | 플러그인을 관리합니다. 인자 없이 실행하면 플러그인 메뉴가 열리고, `list`·`install`·`enable`·`disable` 같은 하위 명령은 바로 실행됩니다. |  |
 | `/plugin-authoring` | mod를 작성할 때 Claude가 참고하는 자료를 불러옵니다. 내장 플러그인에 들어 있는 스킬이며 `/plugin`에서 끌 수 있습니다. | v2.1.287+ |
 | `/reload-plugins [--force]` | 활성 플러그인을 재시작 없이 다시 불러와 보류 중인 변경을 적용합니다. 구성 요소별 개수를 알려 주고 로드 오류를 표시합니다. | v2.1.260+ |
@@ -167,7 +167,7 @@
 | `/teleport` | 클라우드 세션을 이 터미널로 가져옵니다. 선택 창에서 고르면 브랜치와 대화를 받아옵니다. claude.ai 구독이 필요합니다. | 별칭 `/tp` |
 | `/web-setup` | 로컬 `gh` CLI 자격 증명으로 클라우드 세션용 GitHub 계정을 연결합니다. |  |
 
-## 진단·도움말·종료 (11)
+## 진단·도움말·종료 (10)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
@@ -180,7 +180,6 @@
 | `/help` | 도움말과 사용 가능한 명령을 보여 줍니다. |  |
 | `/insights` | 이 PC의 최근 세션을 분석한 HTML 보고서(어떤 프로젝트에서 어떻게 쓰는지, 어디서 막히는지, 써 볼 기능)를 만듭니다. 클라우드 세션에서는 쓸 수 없습니다. |  |
 | `/powerup` | 움직이는 데모가 있는 짧은 대화형 레슨으로 Claude Code 기능을 알아봅니다. |  |
-| `/release-notes` | 변경 이력을 버전 선택기로 봅니다. 특정 버전을 고르거나 전체를 볼 수 있으며, 내용은 화면에만 나타나고 Claude가 보는 대화에는 들어가지 않습니다. |  |
 | `/restart` | Claude Code를 다시 시작하고 이 세션을 이어갑니다. 설치된 업데이트를 적용할 때 쓰며, 업데이트 후 하단에서 안내할 때 실행합니다. Pro·Max·Ultra 플랜과 macOS·Linux 네이티브 설치가 필요합니다(WSL 제외). | v2.1.288+ |
 
 ## 디자인·아티팩트·문서 만들기 (11)
@@ -199,10 +198,12 @@
 | `/slides [brief]` | 요청 내용으로 채운 새 프레젠테이션을 Claude Slides 아티팩트로 만듭니다. 아티팩트를 쓸 수 있는 세션이 필요합니다. | 스킬<br>v2.1.265+ |
 | `/whiteboard [brief]` | 요청 내용으로 새 화이트보드를 Claude Whiteboards 아티팩트로 만듭니다. 아티팩트를 쓸 수 있는 세션과 Whiteboards 템플릿을 쓸 수 있는 계정이 필요합니다. 조직에서 템플릿을 꺼 두면 명령이 보이지 않습니다. | 스킬<br>v2.1.323+ |
 
-## 기타 · 제거된 명령 (5)
+## 기타 · 제거된 명령 (7)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
+| `/changelog` | (번역 없음 — 원문 참고) Browse and search the release notes for each version. | v2.1.345+ |
+| `/eval-builder [question]` | (번역 없음 — 원문 참고) Test `/code-review` on your repository's past bugs and tune `REVIEW.md` from the results, or test a Claude Approvals custom classifier. | 스킬<br>v2.1.346+ |
 | `/pr-comments [PR]` | v2.1.91에서 제거되었습니다. 대신 Claude에게 PR 댓글을 보여 달라고 직접 요청하세요. 이전 버전에서는 GitHub PR의 댓글을 가져와 보여 주었습니다. | 제거됨 |
 | `/radio` | 브라우저에서 Claude FM 로파이 라디오를 엽니다. 브라우저가 없으면 스트림 주소를 출력합니다. |  |
 | `/stickers` | Claude Code 스티커를 주문합니다. |  |
@@ -211,4 +212,4 @@
 
 ---
 
-**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-03에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-13에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.

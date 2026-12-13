@@ -36,7 +36,7 @@ claude -v
 |---|---|---|
 | 네이티브 (권장) | `irm https://claude.ai/install.ps1 \| iex` | 자동 업데이트 |
 | WinGet | `winget install Anthropic.ClaudeCode` | 수동 업그레이드 필요 |
-| npm | `npm install -g @anthropic-ai/claude-code` | Node.js 22 이상 필요 |
+| npm | `npm install -g @anthropic-ai/claude-code` | Node.js 18 이상 필요 |
 
 </details>
 

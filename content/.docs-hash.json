@@ -1,14 +1,14 @@
 {
-  "https://code.claude.com/docs/en/authentication": "c382ce780b15c906a89f1cadfc6f0c22e6aa494dfb8cdbac445e45347fe6361c",
-  "https://code.claude.com/docs/ko/setup": "185b8f5d4e43d392d2acc6370fdccca8cdfecaa87b641a02384f72e40d10844f",
-  "https://code.claude.com/docs/ko/quickstart": "3b3f7dacd29c4f36d63c8f000451cf73ff4e9a1be01f7957a155dcf5ca573b9c",
-  "https://code.claude.com/docs/ko/model-config": "825d1a3da0f71c66567fae1225db9bbac1ca0644e414c94f1668e5d387e4a230",
-  "https://code.claude.com/docs/ko/permission-modes": "4522373c1bc3c49e3244a5573a1ad44afd6b17b3b0ed4b4c7e0b02eff9e30e91",
-  "https://code.claude.com/docs/ko/settings": "13ccbaf3b351b50d9106b613376966de90b9ca9470697684ae5ab5da163fbf2d",
-  "https://code.claude.com/docs/en/commands": "df364dd1e436db4be8b237d341ec95bff40a9cbcf926b6749b7fed2f68164e6a",
-  "https://code.claude.com/docs/en/cli-reference": "19d6fd7245eccaa0438b5f065865813475f1f2809e64e2458eba8461c11caacb",
-  "https://code.claude.com/docs/ko/context-window": "9d87794e612097b14b9c7b7cbcd9d5774fdedf0c3c87e751f5d151345914dc13",
-  "https://code.claude.com/docs/ko/memory": "32f9ed379a9213f467c87918a5fb0905f0ae36903689227a225534478504f272",
-  "https://code.claude.com/docs/ko/mcp": "8da2900d1df280ebd33c7d2204c0979a931280d8b93889622f1cf1a326e5fcbe",
-  "https://code.claude.com/docs/ko/sub-agents": "4f70b383bd1f1516fcb76e707b141b182a767b6d0124f67e76e198ac86fe441a"
+  "https://code.claude.com/docs/en/authentication": "08abe8b15f210baf2cd583e37fc2bfe45d5e9a6453715d7173c1ff05fde565d1",
+  "https://code.claude.com/docs/ko/setup": "c5f40ff5935d447c0b1d6cc07df15c2ffe9530cd41d483cc5eeb34c41dad9c2d",
+  "https://code.claude.com/docs/ko/quickstart": "2ec6b5cc012d50e2bb01c3ff9820c760a40f4d881c82c91ca1ba1fc643ac8446",
+  "https://code.claude.com/docs/ko/model-config": "1372d0100f122273cf4d0b6f5bfd3ff7effcfe94f8a1f8ec13ef66948981e4a9",
+  "https://code.claude.com/docs/ko/permission-modes": "10160de9f60a07fdb1a747a96b54411f8fcdf8dfbc786e86cf57bc286ed7faa6",
+  "https://code.claude.com/docs/ko/settings": "7f1e13ea5de6c611a622833fe2d9a366401ef9427e693c3f1cbb3b2e7e9dd901",
+  "https://code.claude.com/docs/en/commands": "93e5ccb2405d24e3e67252d65eace6b2d472d253fdd622f8ef38ad7458851238",
+  "https://code.claude.com/docs/en/cli-reference": "8546642494be99dcffb65f15312d37cdc192b391283c54969fe7ae06ef26542f",
+  "https://code.claude.com/docs/ko/context-window": "9b78a242dea5ecf475ad3ae7a7a744baf0553921218fd42932a0f07a4e94d377",
+  "https://code.claude.com/docs/ko/memory": "f8edeb2b6cbdca21b942e1041aa32a0ce630528e42de6aee5f823c6ec732713e",
+  "https://code.claude.com/docs/ko/mcp": "b1621047d14dece81843d009d2e0e899d66fba65b8be4cdcab6c2f65bf69af65",
+  "https://code.claude.com/docs/ko/sub-agents": "5f3c7d3117b1bc4dbcda11b6d91ca2d94b105c1db82a513eedf5ac3492e0d364"
 }
