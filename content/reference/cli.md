@@ -82,11 +82,12 @@
 | `claude self-hosted-runner` | 이 컴퓨터나 컨테이너를 자체 호스팅 환경에 등록하고 Claude Code 클라우드 세션을 내 인프라에서 실행하는 러너 시작. `setup`(안내형 설정), `doctor`(배포된 러너 진단), `orchestrator`(온디맨드 러너 생성) 하위 명령이 있음. v2.1.224 이상 | 예: `claude self-hosted-runner setup` |
 | `claude ultrareview [target]` | ultrareview를 비대화형으로 실행. 결과를 표준 출력으로 내고 성공 0, 실패 1로 종료. `--json`은 원본 데이터 출력, `--timeout <분>`은 기본 45분 변경. `github.com` PR 대상에 `--post`를 쓰면 결과를 내 GitHub 계정의 일반 댓글 하나로 PR에 게시(`--no-post`가 기본값). `--post`/`--no-post`는 v2.1.227 이상 | 예: `claude ultrareview 1234 --json` |
 
-## 플래그 · 세션·작업 폴더·연동 (15)
+## 플래그 · 세션·작업 폴더·연동 (16)
 
 | 플래그 | 설명 | 비고 |
 | :- | :- | :- |
 | `--add-dir` | Claude가 파일을 읽고 수정할 수 있는 작업 폴더를 추가. 파일 접근 권한만 주며, 이 폴더의 `.claude/` 설정 대부분은 찾지 않음. 각 경로가 실제 폴더인지 확인하고, `\\server\share` 같은 네트워크 경로는 대부분 추가 불가. 세션 간 유지하려면 설정의 `permissions.additionalDirectories` 사용 | 예: `claude --add-dir ../apps ../lib` |
+| `--allow-account-switch` | `--resume`이나 `--continue`를 붙인 `claude -p`가 `This session was started with` 메시지를 내며 멈출 때, 이 플래그를 더하면 현재 claude.ai 계정으로 이어서 실행 | v2.1.341+<br>예: `claude -p --continue --allow-account-switch "query"` |
 | `--chrome` | 웹 자동화·테스트를 위한 Chrome 브라우저 연동 켜기 | 예: `claude --chrome` |
 | `--continue`, `-c` | 현재 폴더의 가장 최근 대화를 불러옴(끝난 백그라운드 세션 포함, 끝난 세션 열기는 v2.1.257 이상). `claude -p`나 Agent SDK로 만든 세션, 첫 프롬프트가 `/loop`인 세션은 건너뜀(`claude -p --continue`는 이들도 포함). `/add-dir`로 이 폴더를 추가한 세션도 포함 | 예: `claude --continue` |
 | `--desktop` | 현재 폴더에서 Claude Desktop 앱을 열고, 터미널에서는 세션을 시작하지 않고 종료. `--continue`나, 세션 ID와 함께 `--resume`을 붙이면 그 세션을 Desktop에서 엶(여기서 `--resume`은 이름·기록 경로가 아닌 세션 ID만 받음). 앱이 세션을 직접 시작하므로 프롬프트와 다른 플래그(`--verbose`, `--debug` 계열 제외)는 받지 않음. macOS와 x64 Windows에서 Claude 구독으로 로그인했을 때 사용 가능. v2.1.285 이상 | 예: `claude --desktop` |
@@ -162,13 +163,12 @@
 | `--system-prompt-file` | 파일에서 시스템 프롬프트를 불러와 기본 프롬프트를 교체 | 예: `claude --system-prompt-file ./custom-prompt.txt` |
 | `--system-prompt-snapshot` | `off`를 주면 대화의 첫 요청에 기록된 프롬프트를 재사용하지 않고 매 요청마다 시스템 프롬프트를 다시 만듦(예: `--continue` 실행을 거듭하며 `--append-system-prompt` 텍스트를 고쳐 볼 때). v2.1.257 이상 | 예: `claude --system-prompt-snapshot off` |
 
-## 플래그 · 에이전트·MCP·플러그인·설정 (13)
+## 플래그 · 에이전트·MCP·플러그인·설정 (12)
 
 | 플래그 | 설명 | 비고 |
 | :- | :- | :- |
 | `--agent` | 현재 세션에 쓸 에이전트를 지정(`agent` 설정보다 우선) | 예: `claude --agent my-custom-agent` |
 | `--agents` | JSON으로 사용자 정의 서브에이전트를 즉석에서 정의. CLI에서 정의하는 서브에이전트의 필드를 받음. `--print`와 함께면 값을 JSON 파일 경로로 줄 수도 있음(파일 형식은 v2.1.281 이상). 시작할 때 값을 검증하고 잘못되면 종료함(검증은 v2.1.242 이상, 검증을 건너뛰는 플래그와 환경 변수는 원문 참고) | 예: `claude --agents '{"reviewer":{"description":"Reviews code","prompt":"You are a code reviewer"}}'` |
-| `--allow-account-switch` | (번역 없음 — 원문 참고) If `claude -p` with `--resume` or `--continue` stops with a `This session was started with` message, add this flag to continue on your current claude.ai account. | v2.1.341+<br>예: `claude -p --continue --allow-account-switch "query"` |
 | `--channels` | (연구 미리보기) 이 세션에서 채널 알림을 들을 MCP 서버. `plugin:<이름>@<마켓플레이스>` 항목을 공백으로 구분한 목록. claude.ai 또는 Console API 키로 Anthropic 인증 필요 | 예: `claude --channels plugin:my-notifier@my-marketplace` |
 | `--dangerously-load-development-channels` | 승인 목록에 없는 채널을 로컬 개발용으로 켬. `plugin:<이름>@<마켓플레이스>`, `server:<이름>` 항목을 받음. 확인 창이 뜨므로 대화형 세션에서만 적용되며 `-p`에서는 무시됨 | 예: `claude --dangerously-load-development-channels server:webhook` |
 | `--disable-slash-commands` | 이 세션의 모든 스킬과 명령을 끔 | 예: `claude --disable-slash-commands` |

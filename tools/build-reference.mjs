@@ -47,7 +47,7 @@ for (const line of text.split("\n")) {
   const plain = desc.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const links = [...desc.matchAll(/\]\((https:\/\/code\.claude\.com\/docs[^)]+)\)/g)].map((x) => x[1]).filter((u) => !/#bundled-/.test(u));
   const aliases = new Set();
-  for (const a of plain.matchAll(/Aliases?: ((?:`[^`]+`(?:, | and )?)+)/g)) for (const x of a[1].matchAll(/`(\/[^`]+)`/g)) aliases.add(x[1]);
+  for (const a of plain.matchAll(/Alias(?:es)?: ((?:`[^`]+`(?:, | and )?)+)/g)) for (const x of a[1].matchAll(/`(\/[^`]+)`/g)) aliases.add(x[1]);
   for (const a of plain.matchAll(/Also available as (`\/[^`]+`)/g)) aliases.add(a[1].replace(/`/g, ""));
   const versions = [...new Set([...plain.matchAll(/v(\d+\.\d+\.\d+) or later/g)].map((x) => x[1]))];
   const kind = /^\*\*Skill\./.test(plain) ? "스킬" : /^\*\*Workflow\./.test(plain) ? "워크플로" : /^Removed/.test(plain) ? "제거됨" : "";

@@ -43,6 +43,7 @@
   "claude auto-mode reset": { "cat": "ext", "ko": "사용자 설정 파일에서 `autoMode` 섹션을 지워 기본 자동 모드 설정으로 복원. 쓰기 전에 확인을 묻고 `-y`/`--yes`로 생략. 관리형 설정이나 `--settings`의 규칙은 계속 적용. v2.1.212 이상" },
 
   "--continue": { "cat": "f-session", "ko": "현재 폴더의 가장 최근 대화를 불러옴(끝난 백그라운드 세션 포함, 끝난 세션 열기는 v2.1.257 이상). `claude -p`나 Agent SDK로 만든 세션, 첫 프롬프트가 `/loop`인 세션은 건너뜀(`claude -p --continue`는 이들도 포함). `/add-dir`로 이 폴더를 추가한 세션도 포함" },
+  "--allow-account-switch": { "cat": "f-session", "ko": "`--resume`이나 `--continue`를 붙인 `claude -p`가 `This session was started with` 메시지를 내며 멈출 때, 이 플래그를 더하면 현재 claude.ai 계정으로 이어서 실행" },
   "--resume": { "cat": "f-session", "ko": "ID나 이름으로 특정 세션을 다시 열거나, 대화형 선택기에서 고름. ID 대신 세션 `.jsonl` 기록 파일의 절대 경로도 가능. 선택기와 이름 검색에는 `/add-dir`로 이 폴더를 추가한 세션도 포함. ID를 주면 현재 프로젝트 폴더와 그 git worktree를 먼저, 그다음 이 컴퓨터의 다른 모든 프로젝트를 검색(v2.1.223 이전에는 현재 프로젝트와 worktree만). 백그라운드 세션은 선택기에 `bg`로 표시되며, 실행 중인 세션을 열면 `claude attach`로 이 터미널에 연결되고 명령줄 프롬프트는 그 세션의 다음 턴으로 전달됨(v2.1.285 이전에는 거부하고 `claude attach` 명령을 안내)" },
   "--name": { "cat": "f-session", "ko": "세션 표시 이름 지정(`/resume`과 터미널 제목에 표시). `claude --resume <이름>`으로 다시 열 수 있음. `/rename`은 세션 도중 이름을 바꾸고 프롬프트 바에도 표시" },
   "--session-id": { "cat": "f-session", "ko": "대화에 특정 세션 ID를 사용(유효한 UUID여야 함)" },

@@ -218,7 +218,7 @@ allowed-tools: Bash(gh *)
 Claude에게 만들어 달라고 하세요.
 ```text
 내가 자주 하는 "릴리스 노트 작성" 절차를 스킬로 만들어 줘.
-개인 스킬 폴더에 SKILL.md로 저장하고, 내가 직접 /release-notes로만 실행되게 해 줘.
+개인 스킬 폴더에 SKILL.md로 저장하고, 내가 직접 /write-release-notes로만 실행되게 해 줘.
 ```
 
 ## 확인 체크
