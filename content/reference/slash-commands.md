@@ -1,6 +1,6 @@
 # Commands — 세션 안에서 쓰는 / 명령
 
-> 공식 문서의 **전체 명령 129개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
+> 공식 문서의 **전체 명령 132개**를 한국어로 정리한 참고용 표입니다. 이미 Claude Code를 써 본 분이 확인용으로 찾아보세요. 위의 검색창에 명령 이름이나 키워드를 입력하면 바로 거를 수 있습니다.
 
 ## 읽는 법
 - `<arg>`는 **필수** 인자, `[arg]`는 **선택** 인자입니다
@@ -34,7 +34,7 @@
 | `/copy [N]` | 마지막 답변을 클립보드에 복사합니다. 숫자 `N`을 주면 N번째 최근 답변을 복사합니다(`/copy 2`는 끝에서 두 번째). 코드 블록이 있으면 하나씩 고르는 창이 열립니다. |  |
 | `/export [filename]` | 현재 대화를 일반 텍스트로 내보냅니다. 파일 이름을 주면 바로 그 파일에 쓰고, 없으면 복사·저장 창이 열립니다. | v2.1.327+ |
 | `/recap` | 현재 세션의 한 줄 요약을 필요할 때 만듭니다. 자리를 비웠다 돌아왔을 때 자동으로 나타나는 요약은 원문의 Session recap을 보세요. |  |
-| `/rename [name]` | 현재 세션 이름을 바꿔 프롬프트 바에 표시합니다. 이름을 생략하면 대화 내용에서 자동으로 만듭니다. `-p` 모드에서도 쓸 수 있습니다. | v2.1.221+ |
+| `/rename [name]` | 현재 세션 이름을 바꿔 프롬프트 바에 표시합니다. 이름을 생략하면 대화 내용에서 자동으로 만듭니다. `-p` 모드에서도 쓸 수 있습니다. |  |
 | `/resume [session]` | ID나 이름으로 대화를 다시 열거나 세션 선택기를 엽니다. 백그라운드 세션은 `bg` 표시와 함께 목록에 나타납니다. | 별칭 `/continue` |
 | `/rewind` | 대화나 코드를 이전 시점으로 되돌리거나, 선택한 메시지부터 요약합니다. 체크포인트 기능입니다. | 별칭 `/checkpoint`, `/undo` |
 
@@ -42,7 +42,7 @@
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
-| `/advisor [model\|off]` | 작업 중 중요한 순간에 두 번째 모델에게 조언을 구하는 advisor 도구를 켜거나 끕니다. `fable`, `opus`, `sonnet` 또는 전체 모델 ID를 줄 수 있고, 인자가 없으면 선택기가 열립니다. | v2.1.260+ |
+| `/advisor [model\|off]` | 작업 중 중요한 순간에 두 번째 모델에게 조언을 구하는 advisor 도구를 켜거나 끕니다. `fable`, `opus`, `sonnet` 또는 전체 모델 ID를 줄 수 있고, 인자가 없으면 선택기가 열립니다. |  |
 | `/color [color\|default]` | 현재 세션의 프롬프트 바 색을 정합니다. 색: `red` `blue` `green` `yellow` `purple` `orange` `pink` `cyan`. `default`로 되돌리고, 인자 없이 실행하면 무작위 색이 됩니다. `-p` 모드에서도 쓸 수 있습니다. |  |
 | `/config [key=value ...]` | 테마, 모델, 출력 스타일 등 설정 화면을 엽니다. `key=value`를 주면 화면 없이 바로 설정합니다. 예: `/config thinking=false` | 별칭 `/settings` |
 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | 노력도(effort)를 설정합니다: `low`~`xhigh`, `max`, `auto`. `status`는 현재 값을 보여 줍니다. `max`는 세션 한정입니다. `ultracode`를 켜고 끌 수도 있습니다. | 옵션별 버전 조건 다름(원문 참고) |
@@ -86,14 +86,14 @@
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 변경(또는 지정한 PR 번호·브랜치·경로)에서 정확성 버그를 검토합니다. `--fix`는 지적 사항을 적용하고, `--comment`는 GitHub PR이나 GitLab MR에 댓글로 남기고, `ultra`는 클라우드에서 심층 검토합니다. 노력도 단계(`low`~`max`, `ultra`)를 지정할 수 있습니다. | 스킬<br>별칭 `/review` |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 변경(또는 지정한 PR 번호·브랜치·경로)에서 정확성 버그를 검토합니다. `--fix`는 지적 사항을 적용하고, `--comment`는 GitHub PR이나 GitLab MR에 댓글로 남기고, `ultra`는 클라우드에서 심층 검토합니다. 노력도 단계(`low`~`max`, `ultra`)를 지정할 수 있습니다. | 스킬<br>별칭 `/review` |
 | `/deep-research <question>` | 질문에 대해 웹 검색을 여러 갈래로 펼치고, 출처를 가져와 교차 검증해 출처가 달린 보고서로 종합합니다. | 워크플로 |
 | `/diff` | 작업 트리의 변경(Claude가 지금까지 한 수정 포함)을 검토합니다. |  |
 | `/eval-builder [question]` | 저장소의 과거 버그로 `/code-review`를 시험하고 그 결과로 `REVIEW.md`를 조정하거나, Claude Approvals 사용자 정의 분류기를 시험합니다. Claude 구독 로그인과 기능 플래그 가져오기가 필요합니다. | 스킬<br>v2.1.346+ |
 | `/goal [condition\|clear]` | 조건이 충족될 때까지 Claude가 여러 턴에 걸쳐 계속 작업하도록 목표를 설정합니다. 인자 없이 실행하면 현재(또는 최근 달성한) 목표를 보여 주고, `clear` 등으로 중도 해제합니다. |  |
 | `/loop [interval] [prompt]` | 세션이 열려 있는 동안 프롬프트를 반복 실행합니다. 간격을 생략하면 Claude가 스스로 간격을 조절하고, 프롬프트를 생략하면 내장 유지보수 프롬프트나 `loop.md`를 실행합니다. 간격은 `/loop 5m ...`처럼 줍니다. | 스킬<br>별칭 `/proactive` |
-| `/plan [description]` | 프롬프트에서 바로 플랜 모드로 들어갑니다. 설명을 주면 플랜 모드에 들어가면서 그 작업을 바로 시작합니다. 예: `/plan fix the auth bug` |  |
-| `/review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | `/code-review`의 별칭입니다. 현재 변경(또는 지정한 PR·브랜치·경로)을 검토하며 같은 노력도 단계와 옵션을 받습니다. 단계를 주지 않으면 마지막으로 입력한 `low`~`max` 단계를 다시 씁니다. |  |
+| `/plan [open\|description]` | 프롬프트에서 바로 플랜 모드로 들어갑니다. 설명을 주면 플랜 모드에 들어가면서 그 작업을 바로 시작합니다. 예: `/plan fix the auth bug` |  |
+| `/review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n\|all\|default] [pr#\|branch\|path]` | `/code-review`의 별칭입니다. 현재 변경(또는 지정한 PR·브랜치·경로)을 검토하며 같은 노력도 단계와 옵션을 받습니다. 단계를 주지 않으면 마지막으로 입력한 `low`~`max` 단계를 다시 씁니다. |  |
 | `/run` | 프로젝트의 앱을 실행하고 조작해, 테스트 통과만이 아니라 변경이 실제로 동작하는지 확인합니다. | 스킬 |
 | `/run-skill-generator` | 깨끗한 환경에서 앱을 빌드·실행·조작하는 방법을 프로젝트별 스킬로 작성해 `/run`과 `/verify`에 가르칩니다. | 스킬 |
 | `/schedule [description]` | 클라우드 예약 작업(이전 이름 routines)을 만들고, 수정하고, 조회하고, 실행합니다. Claude가 대화로 설정을 안내하며, 예약 작업의 최근 실행 내역도 물어볼 수 있습니다. | 별칭 `/routines` |
@@ -184,7 +184,7 @@
 | `/powerup` | 움직이는 데모가 있는 짧은 대화형 레슨으로 Claude Code 기능을 알아봅니다. |  |
 | `/restart` | Claude Code를 다시 시작하고 이 세션을 이어갑니다. 설치된 업데이트를 적용할 때 쓰며, 업데이트 후 하단에서 안내할 때 실행합니다. Pro·Max·Ultra 플랜과 macOS·Linux 네이티브 설치가 필요합니다(WSL 제외). | 별칭 `/update`<br>v2.1.288+ |
 
-## 디자인·아티팩트·문서 만들기 (11)
+## 디자인·아티팩트·문서 만들기 (10)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
@@ -193,23 +193,26 @@
 | `/artifacts` | 내가 만들었거나 공유받은 아티팩트 목록을 보고, 세션에 붙이거나 브라우저에서 열거나 링크를 복사합니다. |  |
 | `/dataviz [request]` | 차트·그래프·대시보드 디자인 안내. 데이터에 맞는 차트 형태를 고르고, 역할별로 색을 정하고, 색각 접근성과 대비를 번들 스크립트로 검증합니다. | 스킬 |
 | `/design [brief]` | UI 시안·화면 흐름·랜딩 페이지·포스터를 한 캔버스의 아트보드로 초안 작성해 Claude Design 아티팩트로 게시합니다. | 스킬<br>v2.1.265+ |
-| `/design consent`, `/design revoke` | Claude Design 접근 권한을 허용하거나(`consent`) 철회합니다(`revoke`). Claude가 실행하라고 요청해도 반드시 직접 입력하세요. |  |
-| `/design-login` | `/design-sync`에 필요한 디자인 시스템 접근을 claude.ai 계정으로 인증합니다. |  |
+| `/design consent`, `/design revoke`, `/design-login` | Claude Design 접근 권한을 허용하거나(`consent`) 철회합니다(`revoke`). Claude가 실행하라고 요청해도 반드시 직접 입력하세요. | 제거됨 |
 | `/design-sync [hint]` | 저장소의 React 디자인 시스템을 변환해 Claude Design에 올려, 이후 만드는 시안이 실제 컴포넌트를 쓰게 합니다. 디자인 시스템 이름을 줄 수 있습니다. | 스킬<br>v2.1.329+ |
 | `/motion [brief]` | 요청 내용으로 새 애니메이션을 Claude Motion 아티팩트로 만듭니다. **터미널과 IDE 확장에서는 쓸 수 없고**, 데스크톱 앱의 로컬 세션과 Anthropic 클라우드 세션에서만 됩니다. Motion 템플릿을 쓸 수 있는 Team·Enterprise 계정이 필요합니다. | 스킬<br>v2.1.323+ |
 | `/slides [brief]` | 요청 내용으로 채운 새 프레젠테이션을 Claude Slides 아티팩트로 만듭니다. 아티팩트를 쓸 수 있는 세션이 필요합니다. | 스킬<br>v2.1.265+ |
 | `/whiteboard [brief]` | 요청 내용으로 새 화이트보드를 Claude Whiteboards 아티팩트로 만듭니다. 아티팩트를 쓸 수 있는 세션과 Whiteboards 템플릿을 쓸 수 있는 계정이 필요합니다. 조직에서 템플릿을 꺼 두면 명령이 보이지 않습니다. | 스킬<br>v2.1.323+ |
 
-## 기타 · 제거된 명령 (5)
+## 기타 · 제거된 명령 (9)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
+| `/buddy` | (번역 없음 — 원문 참고) From December 15 through January 3 UTC, hatch or pick a virtual pet that sits beside the message box. | v2.1.347+ |
+| `/notifications` | (번역 없음 — 원문 참고) List this session's notifications, such as an expiring login or an MCP server that needs sign-in. | v2.1.348+ |
 | `/pr-comments [PR]` | v2.1.91에서 제거되었습니다. 대신 Claude에게 PR 댓글을 보여 달라고 직접 요청하세요. 이전 버전에서는 GitHub PR의 댓글을 가져와 보여 주었습니다. | 제거됨 |
+| `/project [id\|address\|clear] [--save]` | (번역 없음 — 원문 참고) Set the claude.ai Project for this session's usage reports. | v2.1.345+ |
 | `/radio` | 브라우저에서 Claude FM 로파이 라디오를 엽니다. 브라우저가 없으면 스트림 주소를 출력합니다. |  |
 | `/stickers` | Claude Code 스티커를 주문합니다. |  |
+| `/tags [tag=value ...\|clear]` | (번역 없음 — 원문 참고) Choose up to five of your admin's tags for this session's usage reports. | v2.1.345+ |
 | `/ultraplan <prompt>` | 제거되었습니다. 대신 플랜 모드를 쓰세요. 이전에는 계획 작업을 클라우드 세션으로 보내 브라우저에서 검토했습니다. | 제거됨 |
 | `/vim` | v2.1.92에서 제거되었습니다. Vim/일반 편집 모드 전환은 `/config` → Editor mode에서 합니다. | 제거됨 |
 
 ---
 
-**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-13에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 commands](https://code.claude.com/docs/en/commands) · 이 표는 2026-12-20에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 명령이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.

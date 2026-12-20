@@ -32,7 +32,7 @@ Claude Code 안에서 입력합니다.
 claude --model haiku
 ```
 
-지금 쓰는 모델은 `/model`을 열면 표시됩니다.
+지금 쓰는 모델은 `/model`을 열면 표시됩니다. `/model haiku`처럼 직접 입력하면 새 세션의 기본값으로도 저장됩니다.
 
 ## 이렇게 정하세요
 1. **연습 중** → Haiku
