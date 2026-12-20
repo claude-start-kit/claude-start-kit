@@ -1,6 +1,6 @@
 # CLI reference — 터미널 명령·플래그
 
-> 터미널에서 `claude`를 실행할 때 쓰는 **명령 37개와 플래그 83개**를 한국어로 정리한 참고용 표입니다. 위의 검색창에 이름이나 키워드를 입력하면 바로 거를 수 있습니다. (세션 안에서 쓰는 `/명령`은 [Commands](#/ref/slash-all)를 보세요.)
+> 터미널에서 `claude`를 실행할 때 쓰는 **명령 38개와 플래그 83개**를 한국어로 정리한 참고용 표입니다. 위의 검색창에 이름이나 키워드를 입력하면 바로 거를 수 있습니다. (세션 안에서 쓰는 `/명령`은 [Commands](#/ref/slash-all)를 보세요.)
 
 ## 읽는 법
 - **명령**은 `claude` 뒤에 붙는 하위 명령, **플래그**는 `claude` 뒤에 붙는 시작 옵션입니다
@@ -66,7 +66,7 @@
 | `claude rm <id>` | 백그라운드 세션을 목록에서 제거. 세션의 worktree 때문에 거부되고 `claude rm`을 한 번 더 하면 해결되는 경우, 넘길 정확한 플래그와 값을 알려 줌: `--discard-unpushed <commit>@<worktree-id>`(푸시하지 않은 커밋이 있는 worktree를 커밋과 함께 폐기, v2.1.260 이상), `--force-remove-worktree <worktree-id>`(git이나 `WorktreeRemove` 훅이 지우지 못한 worktree 폴더 삭제, v2.1.268 이상). 대화 기록은 로컬에 남아 `claude --resume`으로 열 수 있음 | 예: `claude rm 7c5dcf5d` |
 | `claude stop <id>` | 백그라운드 세션 중지. `claude kill`도 같은 동작 | 예: `claude stop 7c5dcf5d` |
 
-## 명령 · 연동·확장·관리자용 (11)
+## 명령 · 연동·확장·관리자용 (12)
 
 | 명령 | 설명 | 비고 |
 | :- | :- | :- |
@@ -79,6 +79,7 @@
 | `claude mcp logout <name>` | MCP 서버에 저장된 OAuth 인증 정보 삭제 | 예: `claude mcp logout sentry` |
 | `claude plugin` | Claude Code 플러그인 관리. 별칭 `claude plugins`. 하위 명령은 플러그인 레퍼런스 참고 | 예: `claude plugin install code-review@claude-plugins-official` |
 | `claude remote-control` | claude.ai나 Claude 앱에서 Claude Code를 제어하는 Remote Control 서버 시작. 별칭 `claude rc`. 서버 모드로 실행되어 로컬 대화형 세션은 없음. 서버를 멈춘 뒤 그 세션을 다시 불러오는 방법은 원문 참고 | 예: `claude remote-control --name "My Project"` |
+| `claude self-hosted-agent-proxy` | (번역 없음 — 원문 참고) Run a self-hosted Agent Proxy, which adds saved credentials to requests from sessions in your self-hosted environment. | v2.1.352+<br>예: `claude self-hosted-agent-proxy status` |
 | `claude self-hosted-runner` | 이 컴퓨터나 컨테이너를 자체 호스팅 환경에 등록하고 Claude Code 클라우드 세션을 내 인프라에서 실행하는 러너 시작. `setup`(안내형 설정), `doctor`(배포된 러너 진단), `orchestrator`(온디맨드 러너 생성) 하위 명령이 있음. v2.1.224 이상 | 예: `claude self-hosted-runner setup` |
 | `claude ultrareview [target]` | ultrareview를 비대화형으로 실행. 결과를 표준 출력으로 내고 성공 0, 실패 1로 종료. `--json`은 원본 데이터 출력, `--timeout <분>`은 기본 45분 변경. `github.com` PR 대상에 `--post`를 쓰면 결과를 내 GitHub 계정의 일반 댓글 하나로 PR에 게시(`--no-post`가 기본값). `--post`/`--no-post`는 v2.1.227 이상 | 예: `claude ultrareview 1234 --json` |
 
@@ -207,4 +208,4 @@
 
 ---
 
-**출처:** [공식 문서 cli-reference](https://code.claude.com/docs/en/cli-reference) · 이 표는 2026-12-13에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 항목이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.
+**출처:** [공식 문서 cli-reference](https://code.claude.com/docs/en/cli-reference) · 이 표는 2026-12-20에 공식 문서에서 자동 추출했고, 설명은 한국어로 옮긴 것입니다. 한국어 설명이 원문과 다르거나 새 항목이 보이지 않으면 원문을 기준으로 하세요. 이 표는 작성에 쓴 Claude Code 2.1.323 기준 문서이며, 내 버전에 따라 다를 수 있습니다.

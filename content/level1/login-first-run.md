@@ -17,7 +17,7 @@ claude
 > `claude`는 **실행한 폴더의 파일을 읽고 고칩니다.** 연습은 새 폴더에서 하세요.
 
 1. 브라우저가 열리면 계정으로 로그인
-2. 터미널에 `Login successful`이 보이면 완료
+2. 터미널에 `Login successful`이 보이면 완료 (`Enter`를 눌러 계속)
 3. 보안 안내(Security guide) 선택 화면이 나오면 **Yes, I trust this folder**를 선택합니다
 4. 세션 시작 화면에 **버전, 현재 모델, 작업 폴더**가 표시됩니다
 

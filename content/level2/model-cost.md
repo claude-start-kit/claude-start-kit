@@ -13,7 +13,7 @@
 claude --model haiku    # 시작할 때 지정
 ```
 
-선택기에서 **Enter**는 기본값으로 저장, **s**는 이번 세션에만 적용합니다.
+선택기에서 **Enter**는 기본값으로 저장, **s**는 이번 세션에만 적용합니다. `/model sonnet`처럼 이름을 직접 입력하면 Enter처럼 기본값으로 저장됩니다.
 
 ## 사용 가능한 별칭
 `sonnet` · `opus` · `haiku` · `fable`(가장 어렵고 오래 걸리는 작업용) · `opusplan`(계획은 opus, 실행은 sonnet) · `default`(계정 기본값으로 복귀)
